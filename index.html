@@ -110,6 +110,7 @@ a { color: inherit; }
 .ai .vid.slot:not([data-shape="h"]) { cursor: pointer; transition: height .25s; }
 .ai .vid.slot.big { height: calc(var(--tileh) * var(--grow)); }
 /* expand factor: double on phones, 125% on larger screens (Bruce 2026-12-03) */
+html, body { overflow-anchor: none; } /* expanding a tile must not drag the page along */
 .ai .window { --grow: 1.25; }
 @media (max-width: 760px) { .ai .window { --grow: 2; } }
 .ai figcaption { padding-top: 8px; font-size: 0.85rem; color: #fff; display: flex; justify-content: space-between; gap: 10px; font-variant-numeric: tabular-nums; }
@@ -261,6 +262,14 @@ addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', checkStuck);
 checkStuck();
 
+// Scroll a strip sideways (never the page) so an expanded tile is fully in view.
+function nudgeIntoView(fig) {
+  const w = fig.closest('.window'); if (!w) return;
+  const a = fig.getBoundingClientRect(), b = w.getBoundingClientRect(), pad = 18;
+  if (a.right > b.right - pad) w.scrollBy({ left: a.right - b.right + pad, behavior: 'smooth' });
+  else if (a.left < b.left + pad) w.scrollBy({ left: a.left - b.left - pad, behavior: 'smooth' });
+}
+
 // YouTube: thumbnail first, player loads on click. AI slots with data-id work the same way once an ID is set.
 function wireYT(v) {
   v.style.backgroundImage = `url(https://i.ytimg.com/vi/${v.dataset.id}/hqdefault.jpg)`;
@@ -275,13 +284,15 @@ function wireYT(v) {
     if (grow) { const k = parseFloat(getComputedStyle(v.closest('.window')).getPropertyValue('--grow')) || 2; box.style.height = (parseFloat(cs.height) * k) + 'px'; box.style.width = (parseFloat(cs.width) * k) + 'px'; }
     const fig = v.closest('figure');
     v.replaceWith(box);
-    if (grow) fig.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
+    if (grow) nudgeIntoView(fig);
   });
 }
 document.querySelectorAll('.vid.yt').forEach(wireYT);
 document.querySelectorAll('.ai .vid.slot:not([data-shape="h"])').forEach(v => v.addEventListener('click', () => {
+  const y = scrollY;
   v.classList.toggle('big');
-  if (v.classList.contains('big')) setTimeout(() => v.closest('figure').scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' }), 270);
+  if (v.classList.contains('big')) setTimeout(() => nudgeIntoView(v.closest('figure')), 270);
+  else { const back = () => scrollTo({ top: y, left: scrollX, behavior: 'instant' }); back(); setTimeout(back, 280); }
 }));
 
 // Contact form → Web3Forms (unchanged)
