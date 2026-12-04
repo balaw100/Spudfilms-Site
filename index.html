@@ -108,7 +108,10 @@ a { color: inherit; }
 .ai .vid[data-shape="h"] { aspect-ratio: 16 / 9; }
 /* placeholder preview of the vertical expand: click a vertical slot to see it at 2x (remove once real videos are in) */
 .ai .vid.slot:not([data-shape="h"]) { cursor: pointer; transition: height .25s; }
-.ai .vid.slot.big { height: calc(var(--tileh) * 2); }
+.ai .vid.slot.big { height: calc(var(--tileh) * var(--grow)); }
+/* expand factor: double on phones, 125% on larger screens (Bruce 2026-12-03) */
+.ai .window { --grow: 1.25; }
+@media (max-width: 760px) { .ai .window { --grow: 2; } }
 .ai figcaption { padding-top: 8px; font-size: 0.85rem; color: #fff; display: flex; justify-content: space-between; gap: 10px; font-variant-numeric: tabular-nums; }
 .ai figcaption span { color: var(--tint); }
 /* phones: tiles 7% narrower than the screen so the next one peeks in at the right edge (Bruce 2026-12-03) */
@@ -269,7 +272,7 @@ function wireYT(v) {
     const box = document.createElement('div'); box.className = 'vid'; const cs = getComputedStyle(v); box.style.aspectRatio = cs.aspectRatio; box.style.width = cs.width; box.style.height = cs.height; box.style.flex = 'none'; box.appendChild(f);
     // vertical videos expand in place to double size, left edge fixed (Bruce 2026-12-03)
     const grow = v.dataset.shape !== 'h' && v.closest('.ai');
-    if (grow) { box.style.height = (parseFloat(cs.height) * 2) + 'px'; box.style.width = (parseFloat(cs.width) * 2) + 'px'; }
+    if (grow) { const k = parseFloat(getComputedStyle(v.closest('.window')).getPropertyValue('--grow')) || 2; box.style.height = (parseFloat(cs.height) * k) + 'px'; box.style.width = (parseFloat(cs.width) * k) + 'px'; }
     const fig = v.closest('figure');
     v.replaceWith(box);
     if (grow) fig.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
