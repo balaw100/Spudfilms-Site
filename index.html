@@ -90,14 +90,14 @@ a { color: inherit; }
 
 /* AI ads: a normal sideways scroller. Frame height = the height of one studio tile (16:9), so vertical and
    horizontal frames share one height and the strip matches the studio grid below (Bruce 2026-12-03). */
-.ai { background: var(--night); color: var(--paper); }
-.ai .pin { padding-block: 28px 34px; }
-.ai .pinrow { padding-bottom: 22px; }
-.ai .pinrow .row { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
-.ai .pinrow p { margin: 0; max-width: 46ch; color: #CFC8B6; }
-.ai .pinrow .meta { text-align: right; font-variant-numeric: tabular-nums; }
-.ai .pinrow .meta b { display: block; font: 800 clamp(1.5rem, 3vw, 2.2rem)/1 var(--wide); font-stretch: 110%; letter-spacing: -0.02em; }
-.ai .pinrow .meta span { color: var(--tint); font-size: 0.9rem; }
+.ai, .band { background: var(--night); color: var(--paper); }
+.ai .pin, .band .pin { padding-block: 28px 34px; }
+.ai .pinrow, .band .pinrow { padding-bottom: 22px; }
+.ai .pinrow .row, .band .pinrow .row { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+.ai .pinrow p, .band .pinrow p { margin: 0; max-width: 46ch; color: #CFC8B6; }
+.ai .pinrow .meta, .band .pinrow .meta { text-align: right; font-variant-numeric: tabular-nums; }
+.ai .pinrow .meta b, .band .pinrow .meta b { display: block; font: 800 clamp(1.5rem, 3vw, 2.2rem)/1 var(--wide); font-stretch: 110%; letter-spacing: -0.02em; }
+.ai .pinrow .meta span, .band .pinrow .meta span { color: var(--tint); font-size: 0.9rem; }
 .ai .window { overflow-x: auto; scroll-snap-type: x proximity; container-type: inline-size;
   /* studio tile: (width - side padding twice - two 16px gaps) / 3 across, 16:9; one column under 760px */
   --tileh: calc((100cqw - 2 * max(18px, 3vw) - 32px) / 3 * 9 / 16); }
@@ -109,15 +109,15 @@ a { color: inherit; }
 .ai figcaption { padding-top: 8px; font-size: 0.85rem; color: #fff; display: flex; justify-content: space-between; gap: 10px; font-variant-numeric: tabular-nums; }
 .ai figcaption span { color: var(--tint); }
 @media (max-width: 760px) { .ai .window { --tileh: calc((100cqw - 2 * max(18px, 3vw)) * 9 / 16); } }
-@media (max-width: 700px) { .ai .pinrow .meta { text-align: left; } }
+@media (max-width: 700px) { .ai .pinrow .meta, .band .pinrow .meta { text-align: left; } }
 
 /* studio videos */
-.studio .inner { padding-block: clamp(56px, 8vw, 110px) 40px; }
+.studio .inner { padding-block: clamp(56px, 8vw, 110px) clamp(40px, 6vw, 72px); }
 .studio h2 { margin: 0; font: 800 clamp(2.6rem, 8vw, 7rem)/0.95 var(--wide); font-stretch: 112%; letter-spacing: -0.04em; text-wrap: balance; max-width: 12ch; }
-.studio .sub { display: flex; gap: 12px 28px; flex-wrap: wrap; align-items: baseline; margin-top: 24px; }
-.studio .sub p { margin: 0; max-width: 46ch; color: var(--soft); }
-.studio .sub .price { font: 700 1.1rem var(--body); color: var(--blue); font-variant-numeric: tabular-nums; }
-.studio .strip { padding: 38px max(18px, 3vw); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.studio p { margin: 28px 0 0; max-width: 34ch; color: var(--soft); font: 500 clamp(1.2rem, 2.2vw, 1.6rem)/1.3 var(--body); letter-spacing: -0.01em; }
+.studio .cta { display: inline-block; margin-top: 28px; padding: 14px 24px; background: var(--blue); color: #fff; font: 700 1rem var(--body); text-decoration: none; }
+.studio .cta:hover { background: var(--blue-deep); }
+.studio .strip { padding: 36px max(18px, 3vw); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .studio .vid { aspect-ratio: 16 / 9; }
 .studio figcaption { padding-top: 8px; font-size: 0.9rem; color: #fff; display: flex; justify-content: space-between; gap: 10px; }
 .studio figcaption span { color: var(--tint); white-space: nowrap; }
@@ -153,7 +153,7 @@ footer .inner { padding-block: 22px; color: var(--soft); font-size: 0.82rem; }
 
 <div class="hero gut"><div class="inner">
   <h1>We make AI videos.</h1>
-  <p>Fifteen-second ads built from your website and a few photos. Made for Instagram, Facebook and TikTok.</p>
+  <p>Short videos built from your website and a few photos. Made for Instagram, Facebook and TikTok.</p>
   <a class="cta" href="#contact">Get a quote</a>
 </div></div>
 
@@ -170,15 +170,15 @@ footer .inner { padding-block: 22px; color: var(--soft); font-size: 0.82rem; }
   <div class="pin">
     <div class="pinrow gut"><div class="inner row">
       <p>Send us your website. We turn what you already have into ads that stop the scroll. Sample ads below (placeholders for now).</p>
-      <div class="meta"><b>from $200</b><span id="frame-count">Frame 1 of 5</span></div>
+      <div class="meta"><b>from $200</b></div>
     </div></div>
     <div class="window">
       <div class="strip" id="track">
-        <figure><div class="vid slot" data-slot="1"><b>AI video 1</b>Video slot<div class="play"></div></div><figcaption>Bakery <span>15 sec</span></figcaption></figure>
+        <figure><button class="vid yt" data-id="X5lXPVuJE0I" data-shape="h" aria-label="Play Spudmark video: settle disputes"><span class="play"></span></button><figcaption>Spudmark: disputes <span>38 sec</span></figcaption></figure>
         <figure><div class="vid slot" data-slot="2" data-shape="h"><b>AI video 2</b>Video slot<div class="play"></div></div><figcaption>Florist <span>15 sec</span></figcaption></figure>
         <figure><div class="vid slot" data-slot="3"><b>AI video 3</b>Video slot<div class="play"></div></div><figcaption>Coffee roaster <span>15 sec</span></figcaption></figure>
         <figure><div class="vid slot" data-slot="4"><b>AI video 4</b>Video slot<div class="play"></div></div><figcaption>Boutique <span>15 sec</span></figcaption></figure>
-        <figure><div class="vid slot" data-slot="5" data-shape="h"><b>AI video 5</b>Video slot<div class="play"></div></div><figcaption>Restaurant <span>15 sec</span></figcaption></figure>
+        <figure><button class="vid yt" data-id="lCfWoKjN-gk" data-shape="h" aria-label="Play Spudmark video: see your crew"><span class="play"></span></button><figcaption>Spudmark: your crew <span>29 sec</span></figcaption></figure>
       </div>
     </div>
   </div>
@@ -187,19 +187,28 @@ footer .inner { padding-block: 22px; color: var(--soft); font-size: 0.82rem; }
 <section class="studio gut" id="work" aria-label="Studio videos">
   <div class="inner">
     <h2>We make studio videos.</h2>
-    <div class="sub"><p>Real products, shot in our studio. For Amazon listings, websites and social.</p><span class="price">$500–$1,500</span></div>
+    <p>Real products, shot in our studio. For Amazon listings, websites and social.</p>
+    <a class="cta" href="#contact">Get a quote</a>
   </div>
 </section>
-<div class="studio">
-  <div class="strip" style="--hole: var(--paper)">
+<section class="band" aria-label="Studio video samples">
+  <div class="pin">
+    <div class="pinrow gut"><div class="inner row">
+      <p>Send us your products. We shoot in the studio with actors and build you a product video.</p>
+      <div class="meta"><b>from $500 to $1,500</b></div>
+    </div></div>
+    <div class="studio">
+      <div class="strip" style="--hole: var(--night)">
     <figure><button class="vid yt" data-id="8vxT8TN2GxE" aria-label="Play Baby Food Containers video"><span class="play"></span></button><figcaption>Baby Food Containers <span>Baby</span></figcaption></figure>
     <figure><button class="vid yt" data-id="fIDcTJwRiOM" aria-label="Play Penguin Bottle Opener video"><span class="play"></span></button><figcaption>Penguin Bottle Opener <span>Kitchen</span></figcaption></figure>
     <figure><button class="vid yt" data-id="6RUi6i8W_wo" aria-label="Play Bar Set video"><span class="play"></span></button><figcaption>Bar Set <span>Home bar</span></figcaption></figure>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
 <section class="about gut"><div class="inner">
-  <p>I'm Bruce. Since 2019 I've made over 200 product videos for sellers around the world. <span>Now I also make AI ads that stop the scroll.</span></p>
+  <p>Since 2019, we've made over 200 product videos for sellers around the world. <span>Now we also make AI ads that stop the scroll.</span></p>
 </div></section>
 
 <section class="contact gut" id="contact"><div class="inner">
@@ -229,24 +238,11 @@ function checkStuck() {
   bar.classList.toggle('stuck', mark.getBoundingClientRect().top < 0);
 }
 
-// AI strip: a normal sideways scroller; the counter shows which frame is in view.
-const ai = document.getElementById('ai'), track = document.getElementById('track');
-const aiWindow = ai.querySelector('.window');
-const counter = document.getElementById('frame-count');
-const frames = track.querySelectorAll('figure');
-function updateCount() {
-  const mid = aiWindow.scrollLeft + aiWindow.clientWidth / 2;
-  let best = 0, bestD = Infinity;
-  frames.forEach((f, i) => { const d = Math.abs(f.offsetLeft + f.offsetWidth / 2 - mid); if (d < bestD) { bestD = d; best = i; } });
-  if (aiWindow.scrollLeft <= 2) best = 0;
-  else if (aiWindow.scrollLeft + aiWindow.clientWidth >= aiWindow.scrollWidth - 2) best = frames.length - 1;
-  counter.textContent = `Frame ${best + 1} of ${frames.length}`;
-}
-aiWindow.addEventListener('scroll', updateCount, { passive: true });
+// AI strip: a normal sideways scroller (no script needed).
 function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(checkStuck); } }
 addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', () => { checkStuck(); updateCount(); });
-checkStuck(); updateCount();
+addEventListener('resize', checkStuck);
+checkStuck();
 
 // YouTube: thumbnail first, player loads on click. AI slots with data-id work the same way once an ID is set.
 function wireYT(v) {
