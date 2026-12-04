@@ -109,6 +109,11 @@ a { color: inherit; }
 .ai figcaption { padding-top: 8px; font-size: 0.85rem; color: #fff; display: flex; justify-content: space-between; gap: 10px; font-variant-numeric: tabular-nums; }
 .ai figcaption span { color: var(--tint); }
 @media (max-width: 760px) { .ai .window { --tileh: calc((100cqw - 2 * max(18px, 3vw)) * 9 / 16); } }
+/* Visible scroll bars (phones hide them unless they are styled), same look on both strips (Bruce 2026-12-03). */
+.ai .window::-webkit-scrollbar, .band .studio::-webkit-scrollbar { height: 10px; }
+.ai .window::-webkit-scrollbar-track, .band .studio::-webkit-scrollbar-track { background: #ffffff1f; }
+.ai .window::-webkit-scrollbar-thumb, .band .studio::-webkit-scrollbar-thumb { background: var(--tint); border-radius: 5px; }
+@supports (-moz-appearance: none) { .ai .window, .band .studio { scrollbar-color: var(--tint) #ffffff1f; } }
 @media (max-width: 700px) { .ai .pinrow .meta, .band .pinrow .meta { text-align: left; } }
 
 /* studio videos */
@@ -122,7 +127,12 @@ a { color: inherit; }
 .studio figcaption { padding-top: 8px; font-size: 0.9rem; color: #fff; display: flex; justify-content: space-between; gap: 10px; }
 .studio figcaption span { color: var(--tint); white-space: nowrap; }
 .studio figure { margin: 0; min-width: 0; }
-@media (max-width: 760px) { .studio .strip { grid-template-columns: minmax(0, 1fr); } }
+/* Phones: the three studio videos sit in a sideways scroller (one tile wide each) like the AI strip, not stacked. */
+@media (max-width: 760px) {
+  .band .studio { overflow-x: auto; scroll-snap-type: x proximity; container-type: inline-size; }
+  .band .studio .strip { display: flex; width: max-content; min-width: 100%; }
+  .band .studio figure { flex: none; width: calc(100cqw - 2 * max(18px, 3vw)); scroll-snap-align: start; scroll-margin-left: max(18px, 3vw); }
+}
 
 section.about .inner, section.contact .inner { padding-block: 64px 24px; }
 .about .inner { max-width: 1240px; }
@@ -174,8 +184,8 @@ footer .inner { padding-block: 22px; color: var(--soft); font-size: 0.82rem; }
     </div></div>
     <div class="window">
       <div class="strip" id="track">
+        <figure><div class="vid slot" data-slot="1"><b>AI video 1</b>Video slot<div class="play"></div></div><figcaption>Bakery <span>15 sec</span></figcaption></figure>
         <figure><button class="vid yt" data-id="X5lXPVuJE0I" data-shape="h" aria-label="Play Spudmark video: settle disputes"><span class="play"></span></button><figcaption>Spudmark: disputes <span>38 sec</span></figcaption></figure>
-        <figure><div class="vid slot" data-slot="2" data-shape="h"><b>AI video 2</b>Video slot<div class="play"></div></div><figcaption>Florist <span>15 sec</span></figcaption></figure>
         <figure><div class="vid slot" data-slot="3"><b>AI video 3</b>Video slot<div class="play"></div></div><figcaption>Coffee roaster <span>15 sec</span></figcaption></figure>
         <figure><div class="vid slot" data-slot="4"><b>AI video 4</b>Video slot<div class="play"></div></div><figcaption>Boutique <span>15 sec</span></figcaption></figure>
         <figure><button class="vid yt" data-id="lCfWoKjN-gk" data-shape="h" aria-label="Play Spudmark video: see your crew"><span class="play"></span></button><figcaption>Spudmark: your crew <span>29 sec</span></figcaption></figure>
