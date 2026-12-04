@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* DRAFT redesign. Idea: the whole page is one roll of film. AI ads (vertical) scroll sideways as a pinned strip; studio videos (wide) sit in a strip below. */
+/* DRAFT redesign. Idea: the whole page is one roll of film. AI ads sit in a sideways-scrolling strip; studio videos (wide) sit in a strip below. */
 :root {
   --paper: #F4EDDD; --ink: #1E1F1A; --soft: #625E53; --rule: #DED3BE;
   --blue: #2F5D3A; --blue-deep: #234629; --frame: #E8DFCC; --tint: #BBD7C0;
@@ -88,8 +88,9 @@ a { color: inherit; }
 .slot b { color: var(--ink); font-weight: 600; font-size: 0.95rem; }
 .slot .play { left: 14px; }
 
-/* AI ads: pinned, scrolls sideways as the page scrolls down */
-.ai { background: var(--night); color: var(--paper); --pinh: calc(100vh - var(--barh)); }
+/* AI ads: a normal sideways scroller. Frame height = the height of one studio tile (16:9), so vertical and
+   horizontal frames share one height and the strip matches the studio grid below (Bruce 2026-12-03). */
+.ai { background: var(--night); color: var(--paper); }
 .ai .pin { padding-block: 28px 34px; }
 .ai .pinrow { padding-bottom: 22px; }
 .ai .pinrow .row { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
@@ -97,18 +98,18 @@ a { color: inherit; }
 .ai .pinrow .meta { text-align: right; font-variant-numeric: tabular-nums; }
 .ai .pinrow .meta b { display: block; font: 800 clamp(1.5rem, 3vw, 2.2rem)/1 var(--wide); font-stretch: 110%; letter-spacing: -0.02em; }
 .ai .pinrow .meta span { color: var(--tint); font-size: 0.9rem; }
-.ai .window { overflow: hidden; }
-.ai .strip { --hole: var(--night); display: flex; align-items: center; gap: 16px; width: max-content; min-width: 100%; padding: 36px max(18px, 6vw); will-change: transform; }
-.ai figure { margin: 0; flex: none; }
-.ai .vid { height: min(58vh, 520px); aspect-ratio: 9 / 16; width: auto; }
+.ai .window { overflow-x: auto; scroll-snap-type: x proximity; container-type: inline-size;
+  /* studio tile: (width - side padding twice - two 16px gaps) / 3 across, 16:9; one column under 760px */
+  --tileh: calc((100cqw - 2 * max(18px, 3vw) - 32px) / 3 * 9 / 16); }
+.ai .strip { --hole: var(--night); display: flex; align-items: center; gap: 16px; width: max-content; min-width: 100%; padding: 36px max(18px, 3vw); }
+.ai figure { margin: 0; flex: none; scroll-snap-align: start; scroll-margin-left: max(18px, 3vw); }
+.ai .vid { height: var(--tileh); aspect-ratio: 9 / 16; width: auto; }
 /* mixed film: set data-shape="h" on a slot for a horizontal video, leave it off (or "v") for vertical */
-.ai .vid[data-shape="h"] { height: auto; aspect-ratio: 16 / 9; width: min(88vw, calc(min(58vh, 520px) * 16 / 9)); }
+.ai .vid[data-shape="h"] { aspect-ratio: 16 / 9; }
 .ai figcaption { padding-top: 8px; font-size: 0.85rem; color: #fff; display: flex; justify-content: space-between; gap: 10px; font-variant-numeric: tabular-nums; }
 .ai figcaption span { color: var(--tint); }
-/* without JS or with reduced motion: a normal sideways scroller */
-.ai.native .window { overflow-x: auto; scroll-snap-type: x proximity; }
-.ai.native figure { scroll-snap-align: center; }
-@media (max-width: 700px) { .ai .pinrow .meta { text-align: left; } .ai .vid { height: min(54vh, 440px); } .ai .vid[data-shape="h"] { height: auto; width: min(88vw, calc(min(54vh, 440px) * 16 / 9)); } }
+@media (max-width: 760px) { .ai .window { --tileh: calc((100cqw - 2 * max(18px, 3vw)) * 9 / 16); } }
+@media (max-width: 700px) { .ai .pinrow .meta { text-align: left; } }
 
 /* studio videos */
 .studio .inner { padding-block: clamp(56px, 8vw, 110px) 40px; }
@@ -228,42 +229,24 @@ function checkStuck() {
   bar.classList.toggle('stuck', mark.getBoundingClientRect().top < 0);
 }
 
-// AI strip: pin the section and slide the film sideways as the page scrolls down.
-const ai = document.getElementById('ai'), pin = ai.querySelector('.pin'), track = document.getElementById('track');
+// AI strip: a normal sideways scroller; the counter shows which frame is in view.
+const ai = document.getElementById('ai'), track = document.getElementById('track');
+const aiWindow = ai.querySelector('.window');
 const counter = document.getElementById('frame-count');
 const frames = track.querySelectorAll('figure');
-let dist = 0, pinned = false;
-function layout() {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const barH = bar.offsetHeight;
-  document.documentElement.style.setProperty('--barh', barH + 'px');
-  pinned = !reduce;
-  ai.classList.toggle('native', !pinned);
-  track.style.transform = '';
-  if (!pinned) { ai.style.height = ''; pin.style.cssText = ''; return; }
-  dist = Math.max(0, track.scrollWidth - innerWidth);
-  pin.style.cssText = `position:sticky;top:${barH}px;`;
-  ai.style.height = (pin.offsetHeight + dist) + 'px';
-  update();
+function updateCount() {
+  const mid = aiWindow.scrollLeft + aiWindow.clientWidth / 2;
+  let best = 0, bestD = Infinity;
+  frames.forEach((f, i) => { const d = Math.abs(f.offsetLeft + f.offsetWidth / 2 - mid); if (d < bestD) { bestD = d; best = i; } });
+  if (aiWindow.scrollLeft <= 2) best = 0;
+  else if (aiWindow.scrollLeft + aiWindow.clientWidth >= aiWindow.scrollWidth - 2) best = frames.length - 1;
+  counter.textContent = `Frame ${best + 1} of ${frames.length}`;
 }
-function update() {
-  if (!pinned) return;
-  const barH = bar.offsetHeight;
-  const p = dist ? Math.min(1, Math.max(0, (barH - ai.getBoundingClientRect().top) / dist)) : 0;
-  track.style.transform = `translate3d(${-p * dist}px,0,0)`;
-  counter.textContent = `Frame ${Math.round(p * (frames.length - 1)) + 1} of ${frames.length}`;
-}
-function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(() => { checkStuck(); update(); }); } }
+aiWindow.addEventListener('scroll', updateCount, { passive: true });
+function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(checkStuck); } }
 addEventListener('scroll', onScroll, { passive: true });
-addEventListener('resize', () => { layout(); checkStuck(); });
-document.fonts && document.fonts.ready.then(layout);
-layout(); checkStuck();
-// keyboard: focusing a frame brings it into view
-track.addEventListener('focusin', e => {
-  const f = e.target.closest('figure'); if (!f || !pinned) return;
-  const target = ai.offsetTop + Math.min(dist, Math.max(0, f.offsetLeft - (innerWidth - f.offsetWidth) / 2));
-  scrollTo({ top: target, behavior: 'auto' });
-});
+addEventListener('resize', () => { checkStuck(); updateCount(); });
+checkStuck(); updateCount();
 
 // YouTube: thumbnail first, player loads on click. AI slots with data-id work the same way once an ID is set.
 function wireYT(v) {
