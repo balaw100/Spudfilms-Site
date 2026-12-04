@@ -106,6 +106,9 @@ a { color: inherit; }
 .ai .vid { height: var(--tileh); aspect-ratio: 9 / 16; width: auto; }
 /* mixed film: set data-shape="h" on a slot for a horizontal video, leave it off (or "v") for vertical */
 .ai .vid[data-shape="h"] { aspect-ratio: 16 / 9; }
+/* placeholder preview of the vertical expand: click a vertical slot to see it at 2x (remove once real videos are in) */
+.ai .vid.slot:not([data-shape="h"]) { cursor: pointer; transition: height .25s; }
+.ai .vid.slot.big { height: calc(var(--tileh) * 2); }
 .ai figcaption { padding-top: 8px; font-size: 0.85rem; color: #fff; display: flex; justify-content: space-between; gap: 10px; font-variant-numeric: tabular-nums; }
 .ai figcaption span { color: var(--tint); }
 /* phones: tiles 7% narrower than the screen so the next one peeks in at the right edge (Bruce 2026-12-03) */
@@ -273,6 +276,10 @@ function wireYT(v) {
   });
 }
 document.querySelectorAll('.vid.yt').forEach(wireYT);
+document.querySelectorAll('.ai .vid.slot:not([data-shape="h"])').forEach(v => v.addEventListener('click', () => {
+  v.classList.toggle('big');
+  if (v.classList.contains('big')) setTimeout(() => v.closest('figure').scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' }), 270);
+}));
 
 // Contact form → Web3Forms (unchanged)
 const WEB3FORMS_KEY = "9201ba80-9884-49dd-b01d-61dc9447c7e4";
