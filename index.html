@@ -108,7 +108,8 @@ a { color: inherit; }
 .ai .vid[data-shape="h"] { aspect-ratio: 16 / 9; }
 .ai figcaption { padding-top: 8px; font-size: 0.85rem; color: #fff; display: flex; justify-content: space-between; gap: 10px; font-variant-numeric: tabular-nums; }
 .ai figcaption span { color: var(--tint); }
-@media (max-width: 760px) { .ai .window { --tileh: calc((100cqw - 2 * max(18px, 3vw)) * 9 / 16); } }
+/* phones: tiles 7% narrower than the screen so the next one peeks in at the right edge (Bruce 2026-12-03) */
+@media (max-width: 760px) { .ai .window { --tileh: calc((100cqw - 2 * max(18px, 3vw)) * 0.93 * 9 / 16); } }
 /* Visible scroll bars (phones hide them unless they are styled), same look on both strips (Bruce 2026-12-03). */
 .ai .window::-webkit-scrollbar, .band .studio::-webkit-scrollbar { height: 10px; }
 .ai .window::-webkit-scrollbar-track, .band .studio::-webkit-scrollbar-track { background: #ffffff1f; }
@@ -131,7 +132,7 @@ a { color: inherit; }
 @media (max-width: 760px) {
   .band .studio { overflow-x: auto; scroll-snap-type: x proximity; container-type: inline-size; }
   .band .studio .strip { display: flex; width: max-content; min-width: 100%; }
-  .band .studio figure { flex: none; width: calc(100cqw - 2 * max(18px, 3vw)); scroll-snap-align: start; scroll-margin-left: max(18px, 3vw); }
+  .band .studio figure { flex: none; width: calc((100cqw - 2 * max(18px, 3vw)) * 0.93); scroll-snap-align: start; scroll-margin-left: max(18px, 3vw); }
 }
 
 section.about .inner, section.contact .inner { padding-block: 64px 24px; }
@@ -263,7 +264,12 @@ function wireYT(v) {
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
     f.title = (v.getAttribute('aria-label') || 'Video').replace('Play ', '');
     const box = document.createElement('div'); box.className = 'vid'; const cs = getComputedStyle(v); box.style.aspectRatio = cs.aspectRatio; box.style.width = cs.width; box.style.height = cs.height; box.style.flex = 'none'; box.appendChild(f);
+    // vertical videos expand in place to double size, left edge fixed (Bruce 2026-12-03)
+    const grow = v.dataset.shape !== 'h' && v.closest('.ai');
+    if (grow) { box.style.height = (parseFloat(cs.height) * 2) + 'px'; box.style.width = (parseFloat(cs.width) * 2) + 'px'; }
+    const fig = v.closest('figure');
     v.replaceWith(box);
+    if (grow) fig.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
   });
 }
 document.querySelectorAll('.vid.yt').forEach(wireYT);
