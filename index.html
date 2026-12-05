@@ -80,6 +80,8 @@ a { color: inherit; }
 .vid.yt { cursor: pointer; background: #000 center / cover no-repeat; }
 .vid.yt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, #0007); }
 .vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vid .vclose { position: absolute; top: 8px; right: 8px; z-index: 2; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #000b; color: #fff; font: 700 24px/36px sans-serif; text-align: center; padding: 0; cursor: pointer; }
+.vid .vclose:hover { background: #000; }
 .play { position: absolute; left: 14px; bottom: 14px; z-index: 1; width: 46px; height: 46px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; transition: transform 0.2s ease; }
 .play::after { content: ""; border-left: 14px solid var(--blue); border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
 .vid.yt:hover .play { transform: scale(1.1); }
@@ -284,7 +286,17 @@ function wireYT(v) {
     if (grow) { const k = parseFloat(getComputedStyle(v.closest('.window')).getPropertyValue('--grow')) || 2; box.style.height = (parseFloat(cs.height) * k) + 'px'; box.style.width = (parseFloat(cs.width) * k) + 'px'; }
     const fig = v.closest('figure');
     v.replaceWith(box);
-    if (grow) nudgeIntoView(fig);
+    if (grow) {
+      // close: put the small thumbnail back (stops playback); X button or Esc
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'vclose'; x.setAttribute('aria-label', 'Close video'); x.textContent = '×';
+      const close = () => { document.removeEventListener('keydown', onKey); if (box.isConnected) { const y = scrollY; box.replaceWith(v); scrollTo({ top: y, left: scrollX, behavior: 'instant' }); } };
+      const onKey = e => { if (e.key === 'Escape') close(); };
+      x.addEventListener('click', e => { e.stopPropagation(); close(); });
+      document.addEventListener('keydown', onKey);
+      box.appendChild(x);
+      nudgeIntoView(fig);
+    }
   });
 }
 document.querySelectorAll('.vid.yt').forEach(wireYT);
