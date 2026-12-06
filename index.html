@@ -194,10 +194,10 @@ footer .inner { padding-block: 22px; color: var(--soft); font-size: 0.82rem; }
     </div></div>
     <div class="window">
       <div class="strip" id="track">
-        <figure><button class="vid yt" data-id="ikN6FhkSArY" aria-label="Play Bluewater Plumbing sample ad"><span class="play"></span></button><figcaption>Plumber <span>12 sec</span></figcaption></figure>
+        <figure><button class="vid yt" data-src="https://pub-6ec263f439234af98088cd2a53e2b719.r2.dev/Plumber%20kneeling%20at%20sink%20final%20cc.mp4" data-poster="img/posters/plumber.jpg" aria-label="Play Bluewater Plumbing sample ad"><span class="play"></span></button><figcaption>Plumber <span>12 sec</span></figcaption></figure>
         <figure><button class="vid yt" data-id="X5lXPVuJE0I" data-shape="h" aria-label="Play Spudmark video: settle disputes"><span class="play"></span></button><figcaption>Spudmark: disputes <span>38 sec</span></figcaption></figure>
-        <figure><button class="vid yt" data-id="Tah0x9BmXk0" aria-label="Play Golden Crust Bakery sample ad"><span class="play"></span></button><figcaption>Bread class <span>11 sec</span></figcaption></figure>
-        <figure><button class="vid yt" data-id="JFzW3hkxJgs" aria-label="Play Baker sample ad"><span class="play"></span></button><figcaption>Baker <span>10 sec</span></figcaption></figure>
+        <figure><button class="vid yt" data-src="https://pub-6ec263f439234af98088cd2a53e2b719.r2.dev/Student%20and%20Instructor%20Final%20cc.mp4" data-poster="img/posters/bread-class.jpg" aria-label="Play Golden Crust Bakery sample ad"><span class="play"></span></button><figcaption>Bread class <span>11 sec</span></figcaption></figure>
+        <figure><button class="vid yt" data-src="https://pub-6ec263f439234af98088cd2a53e2b719.r2.dev/Chapman%20Bakery%20cc.mp4" data-poster="img/posters/baker.jpg" aria-label="Play Baker sample ad"><span class="play"></span></button><figcaption>Baker <span>10 sec</span></figcaption></figure>
         <figure><button class="vid yt" data-id="DQRDyR3I-UU" data-shape="h" aria-label="Play Brakt Headphones concept video"><span class="play"></span></button><figcaption>Brakt Headphones, concept <span>8 sec</span></figcaption></figure>
       </div>
     </div>
@@ -274,11 +274,26 @@ function nudgeIntoView(fig) {
 
 // YouTube: thumbnail first, player loads on click. AI slots with data-id work the same way once an ID is set.
 function wireYT(v) {
-  v.style.backgroundImage = `url(https://i.ytimg.com/vi/${v.dataset.id}/hqdefault.jpg)`;
+  const src = v.dataset.src; // self-hosted (R2) video; otherwise YouTube by data-id
+  if (src && v.dataset.poster) v.style.backgroundImage = `url(${v.dataset.poster})`;
+  else if (src) {
+    // first frame of the MP4 serves as the thumbnail (no poster file needed)
+    const t = document.createElement('video');
+    t.src = src + '#t=0.1'; t.preload = 'metadata'; t.muted = true; t.playsInline = true; t.setAttribute('aria-hidden', 'true');
+    t.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none';
+    v.prepend(t);
+  } else v.style.backgroundImage = `url(https://i.ytimg.com/vi/${v.dataset.id}/hqdefault.jpg)`;
   v.addEventListener('click', () => {
-    const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1&rel=0&modestbranding=1`;
-    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    let f;
+    if (src) {
+      f = document.createElement('video');
+      f.src = src; f.controls = true; f.autoplay = true; f.playsInline = true; f.preload = 'auto';
+      f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000';
+    } else {
+      f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${v.dataset.id}?autoplay=1&rel=0&modestbranding=1`;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    }
     f.title = (v.getAttribute('aria-label') || 'Video').replace('Play ', '');
     const box = document.createElement('div'); box.className = 'vid'; const cs = getComputedStyle(v); box.style.aspectRatio = cs.aspectRatio; box.style.width = cs.width; box.style.height = cs.height; box.style.flex = 'none'; box.appendChild(f);
     // vertical videos expand in place to double size, left edge fixed (Bruce 2026-12-03)
