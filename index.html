@@ -85,7 +85,7 @@ a { color: inherit; }
 /* mixed film: set data-shape="h" on a slot for a horizontal video, leave it off (or "v") for vertical */
 .ai .vid[data-shape="h"] { aspect-ratio: 16 / 9; height: calc(var(--tileh) * 2 / 3); }
 .ai figure:has(> .vid[data-shape="h"]) { margin-inline: calc(var(--tileh) / 6 + 20px) 0; }
-.ai .strip { padding-right: calc(36px + var(--tileh) / 6); }
+.ai .strip { justify-content: center; padding-inline: calc(36px + var(--tileh) / 6); }
 /* placeholder preview of the vertical expand: click a vertical slot to see it at 2x (remove once real videos are in) */
 .ai .vid.slot:not([data-shape="h"]) { cursor: pointer; transition: height .25s; }
 .ai .vid.slot.big { height: calc(var(--tileh) * var(--grow)); }
