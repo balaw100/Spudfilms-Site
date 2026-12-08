@@ -106,7 +106,11 @@ html, body { overflow-anchor: none; } /* expanding a tile must not drag the page
 .swipe { margin: 0; padding: 0 max(18px, 3vw) 4px; font: 600 0.85rem/1 var(--body); color: var(--soft); letter-spacing: 0.02em; }
 /* studio videos */
 .studio .inner { padding-block: clamp(56px, 8vw, 110px) clamp(40px, 6vw, 72px); }
-.studio h2 { margin: 0; font: 800 clamp(2.6rem, 8vw, 7rem)/0.95 var(--wide); font-stretch: 112%; letter-spacing: -0.04em; text-wrap: balance; max-width: 12ch; }
+.studio h2, .aihead h2 { margin: 0; font: 800 clamp(1.9rem, 4.6vw, 3.6rem)/1 var(--wide); font-stretch: 112%; letter-spacing: -0.03em; text-wrap: balance; }
+.aihead .inner { padding-block: clamp(48px, 7vw, 90px) 0; }
+.aihead p { margin: 20px 0 0; max-width: 34ch; color: var(--soft); font: 500 clamp(1.2rem, 2.2vw, 1.6rem)/1.3 var(--body); letter-spacing: -0.01em; }
+.aihead .cta { display: inline-block; margin-top: 28px; padding: 14px 24px; background: var(--blue); color: #fff; font: 700 1rem var(--body); text-decoration: none; }
+.aihead .cta:hover { background: var(--blue-deep); }
 .studio p { margin: 28px 0 0; max-width: 34ch; color: var(--soft); font: 500 clamp(1.2rem, 2.2vw, 1.6rem)/1.3 var(--body); letter-spacing: -0.01em; }
 .studio .cta { display: inline-block; margin-top: 28px; padding: 14px 24px; background: var(--blue); color: #fff; font: 700 1rem var(--body); text-decoration: none; }
 .studio .cta:hover { background: var(--blue-deep); }
@@ -151,11 +155,14 @@ footer .inner { padding-block: 22px; color: var(--soft); font-size: 0.82rem; }
 
 <div class="hero gut"><div class="inner">
   <h1>AI videos and studio videos. Made by SpudFilms.</h1>
-  <p>Short AI videos built from your website, shaped by your direction. Made for Instagram, Facebook and TikTok. From $150.</p>
-  <a class="cta" href="#contact">Get a quote</a>
 </div></div>
 
 <section class="ai" id="ai" aria-label="AI videos">
+  <div class="aihead gut"><div class="inner">
+    <h2>AI videos</h2>
+    <p>Short AI videos built from your website, shaped by your direction. Made for Instagram, Facebook and TikTok. From $150.</p>
+    <a class="cta" href="#contact">Get a quote</a>
+  </div></div>
   <div class="pin">
     <div class="window">
       <div class="strip" id="track">
@@ -171,7 +178,7 @@ footer .inner { padding-block: 22px; color: var(--soft); font-size: 0.82rem; }
 
 <section class="studio gut" id="work" aria-label="Studio videos">
   <div class="inner">
-    <h2>We make studio videos.</h2>
+    <h2>Studio videos</h2>
     <p>Real products, shot in our studio. For Amazon listings, websites and social media. From $500 to $1,500.</p>
     <a class="cta" href="#contact">Get a quote</a>
   </div>
