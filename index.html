@@ -79,13 +79,12 @@ a { color: inherit; }
 .ai .window { overflow-x: auto; scroll-snap-type: x proximity; container-type: inline-size;
   /* studio tile: (width - side padding twice - two 16px gaps) / 3 across, 16:9; one column under 760px */
   --tileh: calc((100cqw - 2 * max(18px, 3vw) - 32px) / 3 * 9 / 16); }
-.ai .strip { --hole: var(--paper); display: flex; align-items: center; gap: 16px; width: max-content; min-width: 100%; padding: 36px max(18px, 3vw); }
+.ai .strip { --hole: var(--paper); display: flex; align-items: center; gap: 20px; width: max-content; min-width: 100%; padding: 36px max(18px, 3vw); }
 .ai figure { margin: 0; flex: none; scroll-snap-align: start; scroll-margin-left: max(18px, 3vw); }
 .ai .vid { height: var(--tileh); aspect-ratio: 9 / 16; width: auto; }
 /* mixed film: set data-shape="h" on a slot for a horizontal video, leave it off (or "v") for vertical */
 .ai .vid[data-shape="h"] { aspect-ratio: 16 / 9; height: calc(var(--tileh) * 2 / 3); }
-.ai figure:has(> .vid[data-shape="h"]) { margin-inline: calc(var(--tileh) / 6 + 20px) 0; }
-.ai .strip { justify-content: center; padding-inline: calc(36px + var(--tileh) / 6); }
+.ai .strip { justify-content: center; }
 /* placeholder preview of the vertical expand: click a vertical slot to see it at 2x (remove once real videos are in) */
 .ai .vid.slot:not([data-shape="h"]) { cursor: pointer; transition: height .25s; }
 .ai .vid.slot.big { height: calc(var(--tileh) * var(--grow)); }
