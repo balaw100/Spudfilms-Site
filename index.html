@@ -131,9 +131,9 @@ section.about .inner, section.contact .inner { padding-block: 64px 24px; }
 .about p { margin: 0; font: 600 clamp(1.4rem, 3vw, 2.1rem)/1.25 var(--body); letter-spacing: -0.02em; max-width: 30ch; }
 .about p span { color: var(--soft); }
 
-.contact .inner { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; border-top: 2px solid var(--ink); }
+.contact .inner { display: grid; grid-template-columns: minmax(0, 560px); justify-content: center; gap: 28px; border-top: 2px solid var(--ink); }
 .contact h2 { margin: 0 0 10px; font: 800 clamp(1.8rem, 3.8vw, 2.8rem)/1.02 var(--wide); font-stretch: 105%; letter-spacing: -0.025em; }
-.contact dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 18px 0 0; }
+.contact dl { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 6px 16px; margin: 18px 0 0; }
 .contact dt { color: var(--soft); }
 .contact dd { margin: 0; font-weight: 600; user-select: all; font-variant-numeric: tabular-nums; }
 form { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
@@ -196,7 +196,7 @@ footer .inner { padding-block: 22px; color: var(--soft); font-size: 0.82rem; }
 </section>
 
 <section class="about gut"><div class="inner">
-  <p>Since 2019, we've made over 200 product videos for sellers around the world.</p>
+  <p>Since 2019, we've made over 200 videos for sellers around the world.</p>
 </div></section>
 
 <section class="contact gut" id="contact"><div class="inner">
