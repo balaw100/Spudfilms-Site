@@ -101,6 +101,8 @@ html, body { overflow-anchor: none; } /* expanding a tile must not drag the page
 @supports (-moz-appearance: none) { .ai .window, .band .studio { scrollbar-color: var(--blue) #1E1F1A1a; } }
 @media (max-width: 700px) { .ai .pinrow .meta, .band .pinrow .meta { text-align: left; } }
 
+/* swipe hint: shown only while a strip actually scrolls sideways; gone for good after the first swipe */
+.swipe { margin: 0; padding: 0 max(18px, 3vw) 4px; font: 600 0.85rem/1 var(--body); color: var(--soft); letter-spacing: 0.02em; }
 /* studio videos */
 .studio .inner { padding-block: clamp(56px, 8vw, 110px) clamp(40px, 6vw, 72px); }
 .studio h2 { margin: 0; font: 800 clamp(2.6rem, 8vw, 7rem)/0.95 var(--wide); font-stretch: 112%; letter-spacing: -0.04em; text-wrap: balance; max-width: 12ch; }
@@ -206,6 +208,18 @@ footer .inner { padding-block: 22px; color: var(--soft); font-size: 0.82rem; }
 <footer class="gut"><div class="inner">© 2026 SpudFilms · Ventura County, California</div></footer>
 
 <script>
+// Swipe hint under each sideways strip: only when it overflows, gone after the first swipe.
+document.querySelectorAll('.ai .window, .band .studio').forEach(w => {
+  const h = document.createElement('p');
+  h.className = 'swipe'; h.textContent = 'Swipe \u2192'; h.hidden = true;
+  w.after(h);
+  let swiped = false;
+  const check = () => { h.hidden = swiped || w.scrollWidth <= w.clientWidth + 2; };
+  w.addEventListener('scroll', () => { if (w.scrollLeft > 4) { swiped = true; check(); } }, { passive: true });
+  addEventListener('resize', check);
+  check();
+});
+
 // Scroll a strip sideways (never the page) so an expanded tile is fully in view.
 function nudgeIntoView(fig) {
   const w = fig.closest('.window'); if (!w) return;
