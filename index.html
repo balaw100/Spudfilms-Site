@@ -121,6 +121,11 @@ html, body { overflow-anchor: none; } /* expanding a tile must not drag the page
 .studio figcaption { padding-top: 8px; font-size: 0.9rem; color: #fff; display: flex; justify-content: space-between; gap: 10px; }
 .studio figcaption span { color: var(--tint); white-space: nowrap; }
 .studio figure { margin: 0; min-width: 0; }
+@media (min-width: 761px) {
+  .band .studio { container-type: inline-size; }
+  .band .studio .strip { --w0: calc((100cqw - 2 * max(18px, 3vw) - 32px) / 3); --g: calc(36px + var(--w0) * 9 / 96); display: flex; justify-content: center; gap: var(--g); padding: var(--g); }
+  .band .studio figure { flex: none; width: calc(var(--w0) * 2 / 3); }
+}
 /* Phones: the three studio videos sit in a sideways scroller (one tile wide each) like the AI strip, not stacked. */
 @media (max-width: 760px) {
   .band .studio { overflow-x: auto; scroll-snap-type: x proximity; container-type: inline-size; }
