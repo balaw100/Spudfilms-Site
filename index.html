@@ -67,18 +67,18 @@ a { color: inherit; }
 
 /* AI ads: a normal sideways scroller. Frame height = the height of one studio tile (16:9), so vertical and
    horizontal frames share one height and the strip matches the studio grid below (Bruce 2026-12-03). */
-.ai, .band { background: var(--night); color: var(--paper); }
+.ai, .band { background: var(--paper); color: var(--ink); }
 .ai .pin, .band .pin { padding-block: 28px 34px; }
 .ai .pinrow, .band .pinrow { padding-bottom: 22px; }
 .ai .pinrow .row, .band .pinrow .row { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
-.ai .pinrow p, .band .pinrow p { margin: 0; max-width: 46ch; color: #CFC8B6; }
+.ai .pinrow p, .band .pinrow p { margin: 0; max-width: 46ch; color: var(--soft); }
 .ai .pinrow .meta, .band .pinrow .meta { text-align: right; font-variant-numeric: tabular-nums; }
 .ai .pinrow .meta b, .band .pinrow .meta b { display: block; font: 800 clamp(1.5rem, 3vw, 2.2rem)/1 var(--wide); font-stretch: 110%; letter-spacing: -0.02em; }
-.ai .pinrow .meta span, .band .pinrow .meta span { color: var(--tint); font-size: 0.9rem; }
+.ai .pinrow .meta span, .band .pinrow .meta span { color: var(--blue); font-size: 0.9rem; }
 .ai .window { overflow-x: auto; scroll-snap-type: x proximity; container-type: inline-size;
   /* studio tile: (width - side padding twice - two 16px gaps) / 3 across, 16:9; one column under 760px */
   --tileh: calc((100cqw - 2 * max(18px, 3vw) - 32px) / 3 * 9 / 16); }
-.ai .strip { --hole: var(--night); display: flex; align-items: center; gap: 16px; width: max-content; min-width: 100%; padding: 36px max(18px, 3vw); }
+.ai .strip { --hole: var(--paper); display: flex; align-items: center; gap: 16px; width: max-content; min-width: 100%; padding: 36px max(18px, 3vw); }
 .ai figure { margin: 0; flex: none; scroll-snap-align: start; scroll-margin-left: max(18px, 3vw); }
 .ai .vid { height: var(--tileh); aspect-ratio: 9 / 16; width: auto; }
 /* mixed film: set data-shape="h" on a slot for a horizontal video, leave it off (or "v") for vertical */
@@ -96,9 +96,9 @@ html, body { overflow-anchor: none; } /* expanding a tile must not drag the page
 @media (max-width: 760px) { .ai .window { --tileh: calc((100cqw - 2 * max(18px, 3vw)) * 0.93 * 9 / 16); } }
 /* Visible scroll bars (phones hide them unless they are styled), same look on both strips (Bruce 2026-12-03). */
 .ai .window::-webkit-scrollbar, .band .studio::-webkit-scrollbar { height: 10px; }
-.ai .window::-webkit-scrollbar-track, .band .studio::-webkit-scrollbar-track { background: #ffffff1f; }
-.ai .window::-webkit-scrollbar-thumb, .band .studio::-webkit-scrollbar-thumb { background: var(--tint); border-radius: 5px; }
-@supports (-moz-appearance: none) { .ai .window, .band .studio { scrollbar-color: var(--tint) #ffffff1f; } }
+.ai .window::-webkit-scrollbar-track, .band .studio::-webkit-scrollbar-track { background: #1E1F1A1a; }
+.ai .window::-webkit-scrollbar-thumb, .band .studio::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 5px; }
+@supports (-moz-appearance: none) { .ai .window, .band .studio { scrollbar-color: var(--blue) #1E1F1A1a; } }
 @media (max-width: 700px) { .ai .pinrow .meta, .band .pinrow .meta { text-align: left; } }
 
 /* studio videos */
@@ -184,7 +184,7 @@ footer .inner { padding-block: 22px; color: var(--soft); font-size: 0.82rem; }
       <div class="meta"><b>from $500 to $1,500</b></div>
     </div></div>
     <div class="studio">
-      <div class="strip" style="--hole: var(--night)">
+      <div class="strip" style="--hole: var(--paper)">
     <figure><button class="vid yt" data-id="Dv1LJ7xFKMc" aria-label="Play Battery Daddy Slim video"><span class="play"></span></button><figcaption>Battery Daddy Slim <span>Home</span></figcaption></figure>
     <figure><button class="vid yt" data-id="fIDcTJwRiOM" aria-label="Play Penguin Bottle Opener video"><span class="play"></span></button><figcaption>Penguin Bottle Opener <span>Kitchen</span></figcaption></figure>
     <figure><button class="vid yt" data-id="5v-XdGwDR7U" aria-label="Play Jar Vac video"><span class="play"></span></button><figcaption>Jar Vac <span>Kitchen</span></figcaption></figure>
