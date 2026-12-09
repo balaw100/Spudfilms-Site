@@ -50,6 +50,8 @@ a { color: inherit; }
 .logo b, .bar .brand b { font-weight: 900; font-stretch: 125%; letter-spacing: -0.03em; }
 .logo span, .bar .brand span { font-weight: 250; font-stretch: 125%; letter-spacing: -0.01em; }
 .top .logo { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+.top .logo { display: flex; align-items: center; }
+.top .logo .mk { height: 1.15em; width: 1.15em; flex: none; margin-right: 0.28em; }
 .top .logo span { color: var(--blue); }
 .bar .brand span { color: var(--tint); }
 .top a.c { font-weight: 600; text-decoration: none; font-size: 0.95rem; }
@@ -172,7 +174,7 @@ footer .inner { padding-block: 22px; color: var(--soft); font-size: 0.82rem; }
 </head>
 <body>
 
-<div class="top gut"><div class="inner"><div class="logo" aria-label="SpudFilms"><b>SPUD</b><span>FILMS</span></div><a class="c" href="#contact">Contact</a></div></div>
+<div class="top gut"><div class="inner"><div class="logo" aria-label="SpudFilms"><svg class="mk" viewBox="-100 -100 200 200" aria-hidden="true"><defs><clipPath id="hc"><circle r="92"/></clipPath></defs><circle r="92" fill="#2F5D3A"/><g clip-path="url(#hc)" stroke="#F4EDDD" stroke-width="9"><line x1="31.2" y1="18.0" x2="-142.0" y2="118.0"/><line x1="0.0" y1="36.0" x2="-173.2" y2="-64.0"/><line x1="-31.2" y1="18.0" x2="-31.2" y2="-182.0"/><line x1="-31.2" y1="-18.0" x2="142.0" y2="-118.0"/><line x1="-0.0" y1="-36.0" x2="173.2" y2="64.0"/><line x1="31.2" y1="-18.0" x2="31.2" y2="182.0"/></g><polygon points="31.2,18.0 0.0,36.0 -31.2,18.0 -31.2,-18.0 -0.0,-36.0 31.2,-18.0" fill="#F4EDDD"/></svg><b>SPUD</b><span>FILMS</span></div><a class="c" href="#contact">Contact</a></div></div>
 
 <div class="hero gut"><div class="inner">
   <h1>AI and Studio Videos</h1>
