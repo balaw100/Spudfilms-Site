@@ -58,7 +58,7 @@ h1{max-width:1000px;font-size:clamp(46px,6.4vw,92px)!important}
 .mtrack{display:inline-flex;white-space:nowrap;animation:marq 28s linear infinite}
 .mrow{display:inline-flex;align-items:center;gap:28px;padding-right:28px}
 section.ai .wrap{padding-top:120px;padding-bottom:120px;display:flex;flex-wrap:wrap;gap:56px}
-.side{flex:1 1 300px;min-width:0;align-self:flex-start;position:sticky;top:32px;display:flex;flex-direction:column;gap:20px}
+.side{flex:1 1 300px;min-width:0;align-self:flex-start;display:flex;flex-direction:column;gap:20px}
 .tag{align-self:flex-start;font-weight:600;font-size:15px;padding:6px 14px;border-radius:999px}
 h2{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(42px,5.4vw,76px);line-height:.95;letter-spacing:-.04em}
 .side p{margin:0;color:#2B2B2B;max-width:360px}
@@ -111,7 +111,7 @@ footer{max-width:1280px;margin:96px auto 0;padding:24px 32px 0;border-top:1px so
 .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
 .float{animation:drift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
 }
-@media(min-width:900px){.g3 .tile:nth-child(2){margin-top:90px}}
+@media(min-width:900px){.side{position:sticky;top:32px}.g3 .tile:nth-child(2){margin-top:90px}}
 @media(prefers-reduced-motion:reduce){.rise,.float,.mtrack,.spark{animation:none!important}.frame,.pill{transition:none}}
 </style>
 </head>
