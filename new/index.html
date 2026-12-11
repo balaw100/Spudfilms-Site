@@ -24,11 +24,25 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 .p-red{background:var(--red);color:var(--ink);padding:18px 34px;font-size:20px}
 .p-line{border:2px solid var(--ink);padding:16px 30px;font-size:20px;font-weight:600}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.hero .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:48px;padding-top:40px;padding-bottom:90px}
-.hero .txt{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:32px}
 h1{margin:0;font-family:var(--disp);font-weight:800;font-size:clamp(52px,8.4vw,124px);line-height:.92;letter-spacing:-.045em}
 h1 mark{background:var(--yellow);color:inherit;padding:0 .12em;border-radius:.14em;display:inline-block;transform:rotate(-2deg)}
-.hero p{margin:0;font-size:22px;max-width:520px;color:#2B2B2B}
+.hero .wrap{display:flex;flex-direction:column;gap:40px;padding-top:24px;padding-bottom:90px}
+h1{max-width:1000px;font-size:clamp(46px,6.4vw,92px)!important}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px}
+.panel{display:flex;flex-direction:column;gap:28px;border-radius:44px;padding:clamp(24px,4vw,44px);overflow:hidden}
+.p-ai{background:var(--yellow)}.p-st{background:var(--blue);color:#fff}
+.pt{display:flex;flex-direction:column;gap:12px}
+.price{font-family:var(--disp);font-weight:800;font-size:clamp(60px,8vw,104px);line-height:.88;letter-spacing:-.05em}
+.sub{font-size:20px}
+.posters{display:flex;gap:14px;padding:6px 8px 12px}
+.pp{flex:1 1 0;min-width:0;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:5px solid var(--ink);box-shadow:0 12px 24px rgba(17,17,17,.25)}
+.pp img{width:100%;height:100%;object-fit:cover;display:block}
+.stack{display:flex;flex-direction:column;flex:1;justify-content:center;padding:6px 0 12px}
+.sp{width:48%;position:relative;border-radius:20px;padding:7px;box-shadow:0 12px 24px rgba(17,17,17,.3)}
+.sp:nth-child(2){margin-left:48%!important}
+.th{aspect-ratio:16/9;border-radius:14px;background:#222 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+.th span{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hero .row span{color:#2B2B2B}
 .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
 .cluster{flex:1 1 420px;min-width:0;position:relative;aspect-ratio:8/7;max-width:640px;width:100%}
 .cluster img{display:block;width:100%;height:100%;object-fit:cover}
@@ -105,18 +119,18 @@ footer{max-width:1280px;margin:96px auto 0;padding:24px 32px 0;border-top:1px so
 
 <main id="top">
 <section class="hero"><div class="wrap">
-<div class="txt">
-<h1>Videos that <mark>stop</mark> the scroll.</h1>
-<p>AI videos built from your website, from $150. Studio videos shot with your products, from $500.</p>
-<div class="row"><a class="pill p-red" href="#contact">Get a quote</a><a class="pill p-line" href="#ai">See samples</a></div>
+<h1>Videos that <mark>stop</mark> the scroll. Pick your kind.</h1>
+<div class="panels">
+<div class="panel p-ai">
+<div class="pt"><span class="tag" style="background:var(--ink);color:#fff">AI videos</span><span class="price">from $150</span><span class="sub">Built from your website. Made for Instagram, Facebook and TikTok.</span></div>
+<div class="posters" aria-hidden="true"><div class="pp" style="transform:rotate(-3deg)"><img src="/img/posters/bread-class.jpg" alt=""></div><div class="pp" style="transform:rotate(2deg)"><img src="/img/posters/plumber.jpg" alt=""></div><div class="pp" style="transform:rotate(-2deg)"><img src="/img/posters/baker.jpg" alt=""></div></div>
 </div>
-<div class="cluster" aria-hidden="true">
-<svg class="spark" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#FF4B1F"/></svg>
-<span class="dot"></span>
-<div class="c float" style="--r:-6deg;left:2%;top:14%;width:34%"><img src="/img/posters/bread-class.jpg" alt=""></div>
-<div class="c float" style="--r:2deg;left:31%;top:0;width:36%;z-index:2"><img src="/img/posters/plumber.jpg" alt=""></div>
-<div class="c float" style="--r:6deg;left:62%;top:20%;width:34%"><img src="/img/posters/baker.jpg" alt=""></div>
+<div class="panel p-st">
+<div class="pt"><span class="tag" style="background:var(--yellow);color:var(--ink)">Studio videos</span><span class="price">from $500</span><span class="sub">Your real product, shot in our studio. For Amazon listings, websites and social media.</span></div>
+<div class="stack" aria-hidden="true"><div class="sp" style="background:var(--yellow);transform:rotate(-3deg);margin-left:2%;margin-top:0px;z-index:1"><div class="th" style="background-image:url(https://i.ytimg.com/vi/Dv1LJ7xFKMc/hqdefault.jpg)"><span style="background:#fff"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#111"/></svg></span></div></div><div class="sp" style="background:var(--red);transform:rotate(2deg);margin-left:48%;margin-top:-34px;z-index:2"><div class="th" style="background-image:url(https://i.ytimg.com/vi/fIDcTJwRiOM/hqdefault.jpg)"><span style="background:#fff"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#111"/></svg></span></div></div><div class="sp" style="background:#fff;transform:rotate(-2deg);margin-left:18%;margin-top:-34px;z-index:3"><div class="th" style="background-image:url(https://i.ytimg.com/vi/5v-XdGwDR7U/hqdefault.jpg)"><span style="background:var(--yellow)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#111"/></svg></span></div></div></div>
 </div>
+</div>
+<div class="row"><a class="pill p-red" href="#contact">Get a quote</a><span>or call <a href="tel:+18056653810" style="font-weight:700">(805) 665-3810</a></span></div>
 </div></section>
 
 <div class="marq" aria-hidden="true"><div class="mtrack"><span class="mrow"><span>AI VIDEOS</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#FFC61A"/></svg><span>STUDIO VIDEOS</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#FFC61A"/></svg><span>FROM $150</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#FFC61A"/></svg><span>SINCE 2019</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#FFC61A"/></svg><span>200+ VIDEOS</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#FFC61A"/></svg></span><span class="mrow"><span>AI VIDEOS</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#FFC61A"/></svg><span>STUDIO VIDEOS</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#FFC61A"/></svg><span>FROM $150</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#FFC61A"/></svg><span>SINCE 2019</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#FFC61A"/></svg><span>200+ VIDEOS</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#FFC61A"/></svg></span></div></div>
@@ -156,7 +170,7 @@ footer{max-width:1280px;margin:96px auto 0;padding:24px 32px 0;border-top:1px so
 </div>
 </div></section>
 
-<section class="studio"><div class="wrap">
+<section class="studio" id="studio"><div class="wrap">
 <div class="head">
 <div style="display:flex;flex-direction:column;gap:20px"><span class="tag" style="background:var(--yellow);color:var(--ink)">Studio videos &middot; from $500</span>
 <h2>Your real product, shot in our studio.</h2></div>
